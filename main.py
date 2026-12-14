@@ -2,17 +2,21 @@
 
 The call
 --------
-BTC $50,420 on Friday 18 Dec, because that morning's options expiry pins
-toward $52,000 max pain and pulls spot up without quite reaching the pin.
+BTC $49,180 on Friday 18 Dec, because expiry hedging pulls toward the
+$52,000 max-pain pin while $49,347 resistance caps a market still
+stalled under $50,000.
 
 Why this number and not the crowded ones
 ----------------------------------------
-Spot was trading near $47,800 on Sunday 13 December, roughly 10% higher
-than a week earlier yet still rejected around the $48,000 test, with
-sentiment gauges near extreme fear after a long run of weekly losses.
-Most of the visible field clustered near $49,000-$49,900 on a generic
-short-squeeze story. That story may be right in direction, but it names
-no dated flow that forces anyone to transact on Friday itself.
+Spot was trading near $47,800 on Sunday 13 December and was still
+stalled near $47,600 on Monday 14 December, flat on the day, rejected
+below $50,000 with sentiment gauges near extreme fear. The first
+resistance above sits at $49,347. Most of the visible field clustered
+near $49,000-$49,900 on a generic short-squeeze story, and a first
+version of this call printed $50,420; a day of no follow-through says
+that priced the pin too generously. The squeeze story may be right in
+direction, but it names no dated flow that forces anyone to transact
+on Friday itself, and it ignores the ceiling spot keeps failing at.
 
 Friday 18 December does have a dated flow. The weekly Bitcoin options
 expiry settles that morning at 08:00 UTC with about 45,600 BTC of open
@@ -25,12 +29,11 @@ as Friday approaches and the remaining time value decays.
 Why not the full $52,000, then? Because max pain is a magnet, not a
 promise: across recent Friday expiries, settlement typically landed
 well away from the max-pain strike read a day earlier, and spot rarely
-travelled the whole distance. A call printed exactly at max pain reads
-like the pin doing all the work. $50,420 instead prices in a strong
-partial pull — a little over 60% of the distance from $47,800 spot to
-the $52,000 pin — which is what dealer hedging into a thin pre-holiday
-book can plausibly deliver, and it stays honest about the gap that
-usually remains at settlement.
+travelled the whole distance. $49,180 prices the pull honestly: dealer
+hedging into a thin pre-holiday book lifts spot about 3% into Friday,
+but the move stalls just under the $49,347 resistance that has capped
+every approach toward $50,000. The pin supplies the bid; the ceiling
+supplies the number.
 
 The line is deliberately plain: one exact, checkable dollar figure, the
 date it applies to, and the single mechanism behind it. No range, no
@@ -45,9 +48,9 @@ import os
 import sys
 
 ENTRY = (
-    "BTC $50,420 on Friday 18 Dec: that morning's $2.19B options expiry "
-    "pins toward $52,000 max pain, pulling spot up but not all the way "
-    "to the pin."
+    "BTC $49,180 on Friday 18 Dec: expiry hedging pulls toward $52,000 "
+    "max pain, but $49,347 resistance caps a market still stalled "
+    "under $50,000."
 )
 
 
@@ -62,12 +65,13 @@ def check(entry):
     assert entry.strip(), "entry must not be only white space"
     assert "\n" not in entry, "entry must be exactly one line"
     # One exact figure for the dated Friday, stated up front.
-    assert entry.startswith("BTC $50,420 on Friday 18 Dec:"), (
+    assert entry.startswith("BTC $49,180 on Friday 18 Dec:"), (
         "entry must open with the exact price and its date"
     )
-    # The single reason: the dated expiry and its max-pain pin.
-    assert "options expiry" in entry, "entry must name the expiry"
+    # The single reason: expiry hedging toward the pin, capped by resistance.
+    assert "expiry hedging" in entry, "entry must name the expiry flow"
     assert "max pain" in entry, "entry must name the pin"
+    assert "$49,347 resistance" in entry, "entry must name the ceiling"
     # No hedging in two directions and no range or percentage call.
     for banned in ("%", " or ", "maybe", "could go either"):
         assert banned not in entry.lower(), "no hedging: %r" % banned
