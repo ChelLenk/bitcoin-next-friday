@@ -2,16 +2,16 @@
 
 The call
 --------
-BTC $46,180 on Friday 18 Dec, because expiry hedging lifts spot off
-Tuesday's $43,675 low, but the broken $47,600 support now caps every
-bounce before it can reach the old $49,347 resistance.
+BTC $45,480 on Friday 18 Dec, because expiry hedging only steadies
+spot near $45,300 while sellers who missed the $47,600 exit cap
+the bounce before the $46,000 round number.
 
 Why this number and not the crowded ones
 ----------------------------------------
 Spot held near $47,600 over the weekend, then broke down hard:
 Tuesday 15 December it printed a $43,675 low and was still only near
-$45,370 on Tuesday evening, down on the day with the market in a
-steep slide. An earlier version of this call printed $49,180 on a
+$45,370 on Tuesday evening and $45,307 early Wednesday, down on
+the week with the market in a steep slide and no recovery bid yet. An earlier version of this call printed $49,180 on a
 $52,000 max-pain pull capped by $49,347 resistance; that priced a
 ceiling spot is now nowhere near. The breakdown changed the map:
 $47,600, the level that held all weekend, is broken support, and
@@ -27,8 +27,10 @@ real, but at this distance from the pin it buys a bounce, not a
 recovery: it lifts spot off the low into Friday, and then sellers
 who missed the exit at $47,600 meet it there.
 
-$46,180 prices that honestly: a relief move of roughly two percent
-from Tuesday evening's spot, stopping well under the broken level.
+$45,480 prices that honestly: barely above early-Wednesday spot,
+because a bid that could not lift price off $45,300 on Tuesday is
+not going to carry it through $46,000 by Friday; it only keeps the
+low from being retested into the expiry.
 The expiry supplies the bid; the broken support supplies the cap.
 One exact, checkable dollar figure, the date it applies to, and the
 single mechanism behind it. No range, no percentage, no second
@@ -43,8 +45,8 @@ import os
 import sys
 
 ENTRY = (
-    "BTC $46,180 on Friday 18 Dec: expiry hedging lifts spot off the "
-    "$43,675 low, but broken $47,600 support now caps every bounce."
+    "BTC $45,480 on Friday 18 Dec: expiry hedging steadies spot near "
+    "$45,300, but trapped sellers cap the bounce below $46,000."
 )
 
 
@@ -59,16 +61,14 @@ def check(entry):
     assert entry.strip(), "entry must not be only white space"
     assert "\n" not in entry, "entry must be exactly one line"
     # One exact figure for the dated Friday, stated up front.
-    assert entry.startswith("BTC $46,180 on Friday 18 Dec:"), (
+    assert entry.startswith("BTC $45,480 on Friday 18 Dec:"), (
         "entry must open with the exact price and its date"
     )
-    # The single reason: expiry hedging lifts spot off Tuesday's low,
-    # and the broken weekend support caps the bounce above it.
+    # The single reason: expiry hedging steadies spot near $45,300,
+    # and trapped sellers cap the bounce below $46,000.
     assert "expiry hedging" in entry, "entry must name the expiry flow"
-    assert "$43,675 low" in entry, "entry must name the low it lifts from"
-    assert "broken $47,600 support" in entry, (
-        "entry must name the ceiling"
-    )
+    assert "$45,300" in entry, "entry must name current spot"
+    assert "below $46,000" in entry, "entry must name the ceiling"
     # No hedging in two directions and no range or percentage call.
     for banned in ("%", " or ", "maybe", "could go either"):
         assert banned not in entry.lower(), "no hedging: %r" % banned

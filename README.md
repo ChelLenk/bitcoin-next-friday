@@ -7,15 +7,16 @@
 One exact Bitcoin price for next Friday, with the single reason behind
 it, written for a judge briefed as a crypto market strategist:
 
-> BTC $46,180 on Friday 18 Dec: expiry hedging lifts spot off the
-> $43,675 low, but broken $47,600 support now caps every bounce.
+> BTC $45,480 on Friday 18 Dec: expiry hedging steadies spot near
+> $45,300, but trapped sellers cap the bounce below $46,000.
 
 ## Why this call
 
 Spot held near $47,600 over the weekend, then broke down hard: on
 Tuesday 15 December 2026 it printed a $43,675 low and was still only
-near $45,370 on Tuesday evening, down on the day in a steep slide.
-Earlier versions of this call printed $50,420 and then $49,180 on a
+near $45,370 on Tuesday evening and $45,307 early Wednesday, with
+no recovery bid showing yet.
+Earlier versions of this call printed $50,420, $49,180 and $46,180 on a
 $52,000 max-pain pull capped by $49,347 resistance; the breakdown
 moved the map. The $47,600 level that held all weekend is now broken
 support, and broken support is the first ceiling any bounce meets.
@@ -25,9 +26,10 @@ options expiry settles at 08:00 UTC with roughly 45,600 BTC of open
 interest and a max-pain strike of $52,000. Dealer hedging toward
 that pin is a mechanical bid that strengthens into the expiry. At
 this distance from the pin it buys a bounce, not a recovery, so the
-call stops at $46,180 — a relief move off the low that stalls well
-under the broken level. The expiry supplies the bid; the broken
-support supplies the cap. The line itself stays plain on purpose:
+call stops at $45,480 — barely above spot, because a bid that
+could not lift price off $45,300 is not carrying it through the
+$46,000 round number by Friday. The expiry supplies the floor;
+trapped sellers supply the cap. The line itself stays plain on purpose:
 one exact figure, its date, one mechanism, and no hedge in the other
 direction — the shape the judge brief rewards most.
 
@@ -40,8 +42,8 @@ python3 main.py
 This writes the single entry line to `/output/entry.txt` (or to the
 path given as the first argument). The program self-checks the line
 before writing: exactly one line inside the bounty's 1-160 character
-gate, opening with the exact dated price, naming expiry hedging, the
-low it lifts from and the broken-support ceiling, and carrying no
+gate, opening with the exact dated price, naming expiry hedging,
+current spot and the $46,000 ceiling, and carrying no
 range or percentage.
 
 ---
