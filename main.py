@@ -2,42 +2,37 @@
 
 The call
 --------
-BTC $49,180 on Friday 18 Dec, because expiry hedging pulls toward the
-$52,000 max-pain pin while $49,347 resistance caps a market still
-stalled under $50,000.
+BTC $46,180 on Friday 18 Dec, because expiry hedging lifts spot off
+Tuesday's $43,675 low, but the broken $47,600 support now caps every
+bounce before it can reach the old $49,347 resistance.
 
 Why this number and not the crowded ones
 ----------------------------------------
-Spot was trading near $47,800 on Sunday 13 December and was still
-stalled near $47,600 on Monday 14 December, flat on the day, rejected
-below $50,000 with sentiment gauges near extreme fear. The first
-resistance above sits at $49,347. Most of the visible field clustered
-near $49,000-$49,900 on a generic short-squeeze story, and a first
-version of this call printed $50,420; a day of no follow-through says
-that priced the pin too generously. The squeeze story may be right in
-direction, but it names no dated flow that forces anyone to transact
-on Friday itself, and it ignores the ceiling spot keeps failing at.
+Spot held near $47,600 over the weekend, then broke down hard:
+Tuesday 15 December it printed a $43,675 low and was still only near
+$45,370 on Tuesday evening, down on the day with the market in a
+steep slide. An earlier version of this call printed $49,180 on a
+$52,000 max-pain pull capped by $49,347 resistance; that priced a
+ceiling spot is now nowhere near. The breakdown changed the map:
+$47,600, the level that held all weekend, is broken support, and
+broken support is the first ceiling any bounce has to clear.
 
-Friday 18 December does have a dated flow. The weekly Bitcoin options
-expiry settles that morning at 08:00 UTC with about 45,600 BTC of open
-interest across the major venues, roughly $2.19B at the weekend spot
-price, and its max-pain strike sits at $52,000 — about 9% above spot.
-Dealers who sold those options hedge toward the strike where the expiry
-pays out least, so their hedging is a mechanical bid that strengthens
-as Friday approaches and the remaining time value decays.
+Friday 18 December still has the dated flow. The weekly Bitcoin
+options expiry settles that morning at 08:00 UTC with about 45,600
+BTC of open interest across the major venues, and its max-pain
+strike sits at $52,000. Dealers who sold those options hedge toward
+the strike where the expiry pays out least, so their hedging is a
+mechanical bid that strengthens as Friday approaches. That bid is
+real, but at this distance from the pin it buys a bounce, not a
+recovery: it lifts spot off the low into Friday, and then sellers
+who missed the exit at $47,600 meet it there.
 
-Why not the full $52,000, then? Because max pain is a magnet, not a
-promise: across recent Friday expiries, settlement typically landed
-well away from the max-pain strike read a day earlier, and spot rarely
-travelled the whole distance. $49,180 prices the pull honestly: dealer
-hedging into a thin pre-holiday book lifts spot about 3% into Friday,
-but the move stalls just under the $49,347 resistance that has capped
-every approach toward $50,000. The pin supplies the bid; the ceiling
-supplies the number.
-
-The line is deliberately plain: one exact, checkable dollar figure, the
-date it applies to, and the single mechanism behind it. No range, no
-percentage, no second hedge in the other direction.
+$46,180 prices that honestly: a relief move of roughly two percent
+from Tuesday evening's spot, stopping well under the broken level.
+The expiry supplies the bid; the broken support supplies the cap.
+One exact, checkable dollar figure, the date it applies to, and the
+single mechanism behind it. No range, no percentage, no second
+hedge in the other direction.
 
 This program writes exactly that line to /output/entry.txt, or to the
 path given as the first CLI argument. It is deterministic, uses only
@@ -48,9 +43,8 @@ import os
 import sys
 
 ENTRY = (
-    "BTC $49,180 on Friday 18 Dec: expiry hedging pulls toward $52,000 "
-    "max pain, but $49,347 resistance caps a market still stalled "
-    "under $50,000."
+    "BTC $46,180 on Friday 18 Dec: expiry hedging lifts spot off the "
+    "$43,675 low, but broken $47,600 support now caps every bounce."
 )
 
 
@@ -65,13 +59,16 @@ def check(entry):
     assert entry.strip(), "entry must not be only white space"
     assert "\n" not in entry, "entry must be exactly one line"
     # One exact figure for the dated Friday, stated up front.
-    assert entry.startswith("BTC $49,180 on Friday 18 Dec:"), (
+    assert entry.startswith("BTC $46,180 on Friday 18 Dec:"), (
         "entry must open with the exact price and its date"
     )
-    # The single reason: expiry hedging toward the pin, capped by resistance.
+    # The single reason: expiry hedging lifts spot off Tuesday's low,
+    # and the broken weekend support caps the bounce above it.
     assert "expiry hedging" in entry, "entry must name the expiry flow"
-    assert "max pain" in entry, "entry must name the pin"
-    assert "$49,347 resistance" in entry, "entry must name the ceiling"
+    assert "$43,675 low" in entry, "entry must name the low it lifts from"
+    assert "broken $47,600 support" in entry, (
+        "entry must name the ceiling"
+    )
     # No hedging in two directions and no range or percentage call.
     for banned in ("%", " or ", "maybe", "could go either"):
         assert banned not in entry.lower(), "no hedging: %r" % banned
